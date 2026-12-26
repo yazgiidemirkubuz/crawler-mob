@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "crawler-mob",
+	"version": "${version}",
+	"name": "Crawler",
+	"description": "Adds the Crawler, a neutral monster that holds a grudge against any player who attacks it or kills an animal nearby. It stalks its target from a distance and strikes when the player is vulnerable.",
+	"authors": [
+		"Yazgı Demirkubuz"
+	],
+	"contact": {
+		"homepage": "https://github.com/yazgiidemirkubuz/crawler-mob",
+		"sources": "https://github.com/yazgiidemirkubuz/crawler-mob"
+	},
+	"license": "MIT",
+	"icon": "assets/crawler-mob/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.yazgi.crawler.CrawlerMob"
+		],
+		"client": [
+			"com.yazgi.crawler.client.CrawlerMobClient"
+		]
+	},
+	"mixins": [
+		"crawler-mob.mixins.json",
+		{
+			"config": "crawler-mob.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
