@@ -2,12 +2,13 @@ package com.yazgi.crawler.client;
 
 import com.yazgi.crawler.entity.ModEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.client.renderer.entity.NoopRenderer;
 
 public class CrawlerMobClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(ModEntityTypes.CRAWLER, NoopRenderer::new);
+        ModelLayerRegistry.registerModelLayer(CrawlerModel.LAYER_LOCATION, CrawlerModel::createBodyLayer);
+        EntityRenderers.register(ModEntityTypes.CRAWLER, CrawlerRenderer::new);
     }
 }
