@@ -12,6 +12,7 @@ public class CrawlerRenderer extends MobRenderer<CrawlerEntity, LivingEntityRend
 
     public CrawlerRenderer(final EntityRendererProvider.Context context) {
         super(context, new CrawlerModel(context.bakeLayer(CrawlerModel.LAYER_LOCATION)), 0.6F);
+        this.addLayer(new CrawlerEyesLayer(this));
     }
 
     @Override
