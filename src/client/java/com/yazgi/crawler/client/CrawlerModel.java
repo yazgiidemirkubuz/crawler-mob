@@ -4,6 +4,7 @@ package com.yazgi.crawler.client;
 // Paste this class into your mod and generate all required imports
 
 
+import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -28,6 +29,8 @@ public class CrawlerModel extends EntityModel<LivingEntityRenderState> {
     private final ModelPart leg2_right;
     private final ModelPart leg1_left;
     private final ModelPart leg1_right;
+    private final KeyframeAnimation walkAnimation;
+    private final KeyframeAnimation idleAnimation;
 
     public CrawlerModel(ModelPart root) {
         super(root);
@@ -44,6 +47,8 @@ public class CrawlerModel extends EntityModel<LivingEntityRenderState> {
         this.leg2_right = this.ring2.getChild("leg2_right");
         this.leg1_left = this.body.getChild("leg1_left");
         this.leg1_right = this.body.getChild("leg1_right");
+        this.walkAnimation = CrawlerAnimation.walk.bake(root);
+        this.idleAnimation = CrawlerAnimation.idle.bake(root);
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -86,6 +91,10 @@ public class CrawlerModel extends EntityModel<LivingEntityRenderState> {
     @Override
     public void setupAnim(LivingEntityRenderState state) {
         super.setupAnim(state);
+        this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 3.0F, 10.0F);
+        if (state.walkAnimationSpeed < 0.02F) {
+            this.idleAnimation.apply((long) (state.ageInTicks * 50), 1.0F);
+        }
     }
 }
 
