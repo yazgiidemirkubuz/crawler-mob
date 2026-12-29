@@ -28,7 +28,7 @@ public class CrawlerEntity extends Monster implements NeutralMob {
     public static final double ANIMAL_KILL_RADIUS = 35.0;
     private long angerStartTime;
     private static final EntityDataAccessor<Boolean> DATA_STANDING = SynchedEntityData.defineId(CrawlerEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final float STANDING_HEIGHT = 2.4F;
+    private static final float STANDING_HEIGHT = 1.1F;
 
     private @Nullable EntityReference<LivingEntity> persistentAngerTarget;
     private long persistentAngerEndTime;
