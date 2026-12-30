@@ -10,10 +10,9 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
-public class CrawlerModel extends EntityModel<LivingEntityRenderState> {
+public class CrawlerModel extends EntityModel<CrawlerRenderState> {
     // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath("crawler-mob", "crawler"), "main");
     private final ModelPart body;
@@ -31,6 +30,10 @@ public class CrawlerModel extends EntityModel<LivingEntityRenderState> {
     private final ModelPart leg1_right;
     private final KeyframeAnimation walkAnimation;
     private final KeyframeAnimation idleAnimation;
+    private final KeyframeAnimation standAnimation;
+    private final KeyframeAnimation attackAnimation;
+    private final KeyframeAnimation collapseAnimation;
+
 
     public CrawlerModel(ModelPart root) {
         super(root);
@@ -49,6 +52,9 @@ public class CrawlerModel extends EntityModel<LivingEntityRenderState> {
         this.leg1_right = this.body.getChild("leg1_right");
         this.walkAnimation = CrawlerAnimation.walk.bake(root);
         this.idleAnimation = CrawlerAnimation.idle.bake(root);
+        this.standAnimation = CrawlerAnimation.stand.bake(root);
+        this.attackAnimation = CrawlerAnimation.attack.bake(root);
+        this.collapseAnimation = CrawlerAnimation.collapse.bake(root);
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -89,12 +95,15 @@ public class CrawlerModel extends EntityModel<LivingEntityRenderState> {
     }
 
     @Override
-    public void setupAnim(LivingEntityRenderState state) {
+    public void setupAnim(CrawlerRenderState state) {
         super.setupAnim(state);
         this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 3.0F, 10.0F);
-        if (state.walkAnimationSpeed < 0.02F) {
+        if (state.walkAnimationSpeed < 0.02F && !state.isStanding) {
             this.idleAnimation.apply((long) (state.ageInTicks * 50), 1.0F);
         }
+        this.standAnimation.apply(state.standAnimationState, state.ageInTicks);
+        this.attackAnimation.apply(state.attackAnimationState, state.ageInTicks);
+        this.collapseAnimation.apply(state.collapseAnimationState, state.ageInTicks);
     }
 }
 

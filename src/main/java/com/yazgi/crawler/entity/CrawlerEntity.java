@@ -29,6 +29,9 @@ public class CrawlerEntity extends Monster implements NeutralMob {
     private long angerStartTime;
     private static final EntityDataAccessor<Boolean> DATA_STANDING = SynchedEntityData.defineId(CrawlerEntity.class, EntityDataSerializers.BOOLEAN);
     private static final float STANDING_HEIGHT = 1.1F;
+    public final AnimationState standAnimationState = new AnimationState();
+    public final AnimationState attackAnimationState = new AnimationState();
+    public final AnimationState collapseAnimationState = new AnimationState();
 
     private @Nullable EntityReference<LivingEntity> persistentAngerTarget;
     private long persistentAngerEndTime;
@@ -142,12 +145,36 @@ public class CrawlerEntity extends Monster implements NeutralMob {
         super.onSyncedDataUpdated(accessor);
         if (accessor.equals(DATA_STANDING)) {
             this.refreshDimensions();
+            if (isStanding()) {
+                collapseAnimationState.stop();
+                standAnimationState.start(this.tickCount);
+            } else if (standAnimationState.isStarted() || attackAnimationState.isStarted()) {
+                standAnimationState.stop();
+                attackAnimationState.stop();
+                collapseAnimationState.start(this.tickCount);
+            }
         }
     }
 
     public boolean canStandUp() {
         AABB standingBox = this.getBoundingBox().setMaxY(this.getY() + STANDING_HEIGHT);
         return this.level().noCollision(this, standingBox);
+    }
+
+    @Override
+    public boolean doHurtTarget(ServerLevel level, Entity target) {
+        this.level().broadcastEntityEvent(this, EntityEvent.START_ATTACKING);
+        return super.doHurtTarget(level, target);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == EntityEvent.START_ATTACKING) {
+            this.standAnimationState.stop();
+            this.attackAnimationState.start(this.tickCount);
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
 
