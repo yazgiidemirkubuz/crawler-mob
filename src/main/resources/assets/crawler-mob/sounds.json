@@ -1,0 +1,16 @@
+{
+  "entity.crawler.ambient": {
+    "sounds": ["crawler-mob:crawler_ambient1"]
+  },
+  "entity.crawler.hurt": {
+    "sounds": ["crawler-mob:crawler_hurt1"]
+  },
+  "entity.crawler.death": {
+    "sounds": ["crawler-mob:crawler_death"]
+  },
+  "entity.crawler.stand": {
+    "sounds": ["crawler-mob:crawler_stand"]
+  }
+}
+
+

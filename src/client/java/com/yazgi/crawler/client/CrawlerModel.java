@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 
 public class CrawlerModel extends EntityModel<CrawlerRenderState> {
     // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
@@ -97,6 +98,8 @@ public class CrawlerModel extends EntityModel<CrawlerRenderState> {
     @Override
     public void setupAnim(CrawlerRenderState state) {
         super.setupAnim(state);
+        this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
+        this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
         this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 3.0F, 10.0F);
         if (state.walkAnimationSpeed < 0.02F && !state.isStanding) {
             this.idleAnimation.apply((long) (state.ageInTicks * 50), 1.0F);

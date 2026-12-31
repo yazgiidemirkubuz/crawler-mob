@@ -2,6 +2,7 @@ package com.yazgi.crawler;
 
 import com.yazgi.crawler.entity.CrawlerEntity;
 import com.yazgi.crawler.entity.ModEntityTypes;
+import com.yazgi.crawler.entity.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -27,6 +28,7 @@ public class CrawlerMob implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 		ModEntityTypes.initialize();
+		ModSounds.initialize();
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
 			if (entity instanceof Animal && damageSource.getEntity() instanceof Player player) {
 				List<CrawlerEntity> crawlers = entity.level().getEntitiesOfClass(CrawlerEntity.class, entity.getBoundingBox().inflate(CrawlerEntity.ANIMAL_KILL_RADIUS));
