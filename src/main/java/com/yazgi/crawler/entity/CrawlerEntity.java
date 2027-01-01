@@ -5,6 +5,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.attribute.AmbientSounds;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -148,6 +149,7 @@ public class CrawlerEntity extends Monster implements NeutralMob {
         if (accessor.equals(DATA_STANDING)) {
             this.refreshDimensions();
             if (isStanding()) {
+                this.playSound(ModSounds.CRAWLER_STAND, 1.0F, 1.0F);
                 collapseAnimationState.stop();
                 standAnimationState.start(this.tickCount);
             } else if (standAnimationState.isStarted() || attackAnimationState.isStarted()) {
@@ -193,6 +195,21 @@ public class CrawlerEntity extends Monster implements NeutralMob {
     protected SoundEvent getDeathSound() {
         return ModSounds.CRAWLER_DEATH;
     }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 250;
+    }
+
+    @Override
+    public void playAmbientSound() {
+        playSound(this.getAmbientSound(), 1.2F, getVoicePitch());
+    }
+
+
+
+
+
 
 
 
