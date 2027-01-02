@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          { "type": "minecraft:killed_by_player" },
+          { "type": "minecraft:random_chance", "chance": 0.1 }
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "modifier": {
+            "type": "minecraft:set_enchantments",
+            "enchantments": { "crawler-mob:silent_step": 1 }
+          }
+        }
+      ]
+    }
+  ]
+}

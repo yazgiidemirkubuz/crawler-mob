@@ -5,11 +5,17 @@ import com.yazgi.crawler.entity.ModEntityTypes;
 import com.yazgi.crawler.entity.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.resources.Identifier;
 
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.List;
@@ -29,6 +35,20 @@ public class CrawlerMob implements ModInitializer {
 		// Proceed with mild caution.
 		ModEntityTypes.initialize();
 		ModSounds.initialize();
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInOverworld(),
+				MobCategory.MONSTER,
+				ModEntityTypes.CRAWLER,
+				20,
+				1,
+				1
+		);
+		SpawnPlacements.register(
+				ModEntityTypes.CRAWLER,
+				SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				CrawlerEntity::checkCrawlerSpawnRules
+		);
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
 			if (entity instanceof Animal && damageSource.getEntity() instanceof Player player) {
 				List<CrawlerEntity> crawlers = entity.level().getEntitiesOfClass(CrawlerEntity.class, entity.getBoundingBox().inflate(CrawlerEntity.ANIMAL_KILL_RADIUS));
